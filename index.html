@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyroSentinel — Wildfire Prediction & Resource Command System</title>
+  <meta name="description" content="Spatio-temporal wildfire prediction powered by MODIS/VIIRS satellite imagery, Rothermel spread modeling, and AI multi-agent resource optimization." />
+
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- App CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="emergency-overlay"></div>
+
+<div id="app">
+
+  <!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
+  <header id="header">
+    <div class="header-logo">
+      <span class="logo-icon">🔥</span>
+      <div>
+        <div class="logo-text"><span>PyroSentinel</span></div>
+        <div class="logo-subtitle">National Wildfire Command System</div>
+      </div>
+    </div>
+
+    <div class="header-live"><span class="live-dot"></span> LIVE</div>
+
+    <div class="header-kpi-row">
+      <div class="header-kpi">
+        <div class="header-kpi-label">Active Fires</div>
+        <div class="header-kpi-val" id="kpi-fires" style="color:#ff6600">—</div>
+      </div>
+      <div class="header-kpi">
+        <div class="header-kpi-label">Total Area</div>
+        <div class="header-kpi-val" id="kpi-area" style="color:#ffaa00">—</div>
+      </div>
+      <div class="header-kpi">
+        <div class="header-kpi-label">Total FRP</div>
+        <div class="header-kpi-val" id="kpi-frp" style="color:#ff4444">—</div>
+      </div>
+      <div class="header-kpi">
+        <div class="header-kpi-label">Threat Level</div>
+        <div class="header-kpi-val kpi-value threat-high" id="kpi-threat">—</div>
+      </div>
+      <div class="header-kpi">
+        <div class="header-kpi-label">Resources Out</div>
+        <div class="header-kpi-val" id="kpi-resources" style="color:#00d4aa">—</div>
+      </div>
+      <div class="header-kpi">
+        <div class="header-kpi-label">Coverage</div>
+        <div class="header-kpi-val" id="kpi-coverage" style="color:#4fc3f7">—</div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="cycle-info">
+      <span id="cycle-count">Cycle #0</span>
+      <span id="next-cycle-countdown" style="color:#ff9900">Initializing...</span>
+    </div>
+
+    <div class="header-clock" id="live-clock">00:00:00</div>
+  </header>
+
+  <!-- ═══════════════════════════════ LEFT SIDEBAR ═════════════════════════════════ -->
+  <aside id="sidebar-left">
+    <div class="sidebar-title">
+      Active Incidents
+      <span class="sidebar-badge">5</span>
+    </div>
+    <div id="fire-list"></div>
+  </aside>
+
+  <!-- ═══════════════════════════════════  MAP  ════════════════════════════════════ -->
+  <main id="map-area">
+    <div id="map"></div>
+    <div class="map-overlay-btn">
+      <button class="map-btn active" id="btn-spread" onclick="toggleSpread(this)">
+        📡 Spread Model
+      </button>
+      <button class="map-btn" id="btn-terrain" onclick="toggleTerrain(this)">
+        🗻 Terrain
+      </button>
+      <button class="map-btn" id="btn-wind" onclick="toggleWind(this)">
+        💨 Wind Grid
+      </button>
+      <button class="map-btn" id="btn-resources" onclick="toggleResources(this)">
+        🚒 Resources
+      </button>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════ RIGHT SIDEBAR ═════════════════════════════════ -->
+  <aside id="sidebar-right">
+
+    <!-- Agent Status -->
+    <div id="agent-status-panel">
+      <div class="agent-panel-title">
+        <span class="live-dot"></span>
+        Multi-Agent Pipeline
+      </div>
+
+      <div class="agent-status-item status-idle" id="agent-CoordinatorAgent">
+        <div class="agent-dot dot-idle"></div>
+        <div class="agent-info">
+          <div class="agent-name">CoordinatorAgent</div>
+          <div class="agent-label-status">idle</div>
+        </div>
+        <div class="agent-run-count" id="coord-runs">×0</div>
+      </div>
+
+      <div class="agent-status-item status-idle" id="agent-SatelliteAgent">
+        <div class="agent-dot dot-idle"></div>
+        <div class="agent-info">
+          <div class="agent-name" style="color:#4fc3f7">SatelliteAgent</div>
+          <div class="agent-label-status">idle</div>
+        </div>
+      </div>
+
+      <div class="agent-status-item status-idle" id="agent-WeatherAgent">
+        <div class="agent-dot dot-idle"></div>
+        <div class="agent-info">
+          <div class="agent-name" style="color:#ff9a00">WeatherAgent</div>
+          <div class="agent-label-status">idle</div>
+        </div>
+      </div>
+
+      <div class="agent-status-item status-idle" id="agent-FireAgent">
+        <div class="agent-dot dot-idle"></div>
+        <div class="agent-info">
+          <div class="agent-name" style="color:#ff4e1a">FireAgent</div>
+          <div class="agent-label-status">idle</div>
+        </div>
+      </div>
+
+      <div class="agent-status-item status-idle" id="agent-ResourceAgent">
+        <div class="agent-dot dot-idle"></div>
+        <div class="agent-info">
+          <div class="agent-name" style="color:#00d4aa">ResourceAgent</div>
+          <div class="agent-label-status">idle</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent Console -->
+    <div id="agent-console-wrap">
+      <div class="console-header">
+        <span>▶</span> Agent Log
+      </div>
+      <div id="agent-console">
+        <div class="console-line" style="color:#3a4060">// PyroSentinel v2.4 — Multi-Agent Wildfire Intelligence</div>
+        <div class="console-line" style="color:#3a4060">// Initializing agent pipeline...</div>
+      </div>
+    </div>
+
+    <!-- Satellite Mini -->
+    <div id="satellite-mini">
+      <div class="sidebar-title" style="padding:8px 0 8px;border:none;">
+        🛰️ Satellite Passes
+        <span style="font-size:10px;color:#ff9900">Next: <span id="next-pass">—</span></span>
+      </div>
+      <div id="satellite-list"></div>
+    </div>
+
+    <!-- Command Input -->
+    <div id="manual-control" style="padding: 10px 14px; border-top: 1px solid var(--border); background: #0a0c13;">
+      <div class="agent-panel-title" style="margin-bottom: 8px;">⌨️ Command Override</div>
+      <div style="display: flex; gap: 5px;">
+        <input type="text" id="cmd-input" placeholder="Enter command..." style="flex: 1; background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; padding: 6px; color: var(--text-primary); font-size: 11px; font-family: 'JetBrains Mono', monospace;">
+        <button onclick="sendCommand()" style="background: var(--fire-2); border: none; border-radius: 4px; padding: 0 10px; cursor: pointer;">↵</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════ BOTTOM AREA ══════════════════════════════════ -->
+  <section id="bottom-area">
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('detail', this)">🔥 Fire Detail</button>
+      <button class="tab-btn" onclick="switchTab('resources', this)">🚒 Resource Optimizer</button>
+      <button class="tab-btn" onclick="switchTab('satellite', this)">🛰️ Satellite Data</button>
+      <button class="tab-btn" onclick="switchTab('historical', this)">📚 Historical Analogues</button>
+      <button class="tab-btn" onclick="switchTab('alerts', this)">
+        🚨 Alert Feed <span class="tab-count" id="alert-count">0</span>
+      </button>
+    </div>
+
+    <div class="tab-panels">
+
+      <!-- ── Fire Detail ─────────────────────────────────────── -->
+      <div class="tab-panel active" id="panel-detail">
+
+        <!-- Col 1: Fire identity + core metrics -->
+        <div class="detail-section">
+          <div class="detail-section-title">Incident Overview</div>
+          <div class="fire-detail-name" id="detail-name">—</div>
+          <div class="fire-detail-id" id="detail-id">—</div>
+          <div id="detail-intensity" class="intensity-badge intensity-high">HIGH</div>
+          <div class="detail-grid">
+            <div class="detail-metric">
+              <div class="detail-metric-label">Spread Rate</div>
+              <div class="detail-metric-val" id="detail-ros">—</div>
+            </div>
+            <div class="detail-metric">
+              <div class="detail-metric-label">Threat Index</div>
+              <div class="detail-metric-val" style="color:#ff2200" id="detail-threat">—</div>
+            </div>
+            <div class="detail-metric">
+              <div class="detail-metric-label">Area</div>
+              <div class="detail-metric-val" id="detail-area">—</div>
+            </div>
+            <div class="detail-metric">
+              <div class="detail-metric-label">Perimeter</div>
+              <div class="detail-metric-val" id="detail-perimeter">—</div>
+            </div>
+            <div class="detail-metric">
+              <div class="detail-metric-label">Containment</div>
+              <div class="detail-metric-val" style="color:#00d4aa" id="detail-containment">—</div>
+            </div>
+            <div class="detail-metric">
+              <div class="detail-metric-label">Started</div>
+              <div class="detail-metric-val" style="font-size:10px;align-self:center" id="detail-started">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>🎯 Spotting Probability</span>
+                <span id="detail-spotting">—</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="spotting-bar" style="width:0%;background:linear-gradient(90deg,#ffaa00,#ff4400)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Weather conditions -->
+        <div class="detail-section">
+          <div class="detail-section-title">Weather Conditions</div>
+          <div class="weather-grid">
+            <div class="weather-card">
+              <div class="weather-card-val" id="detail-wind">—</div>
+              <div class="weather-card-label">💨 Wind</div>
+            </div>
+            <div class="weather-card">
+              <div class="weather-card-val" style="color:#4fc3f7" id="detail-humidity">—</div>
+              <div class="weather-card-label">💧 Humidity</div>
+            </div>
+            <div class="weather-card">
+              <div class="weather-card-val" style="color:#ff6644" id="detail-temp">—</div>
+              <div class="weather-card-label">🌡️ Temperature</div>
+            </div>
+            <div class="weather-card">
+              <div class="weather-card-val" style="color:#c084fc" id="detail-kbdi-val">—</div>
+              <div class="weather-card-label">KBDI (Drought)</div>
+            </div>
+          </div>
+          <div class="kbdi-wrap">
+            <div style="font-size:10px;color:var(--text-muted);margin-bottom:4px">Keetch-Byram Drought Index</div>
+            <div class="kbdi-gauge">
+              <div class="kbdi-bar-track"><div id="kbdi-bar" style="width:0%"></div></div>
+              <div class="kbdi-val" id="detail-kbdi">—</div>
+            </div>
+          </div>
+          <div id="redFlag-badge" class="red-flag-badge" style="display:none">
+            🚩 RED FLAG WARNING ACTIVE
+          </div>
+        </div>
+
+        <!-- Col 3: 12h Forecast chart -->
+        <div class="detail-section">
+          <div class="detail-section-title">12-Hour Wind Forecast</div>
+          <div class="chart-wrap" style="height:100px"><canvas id="forecast-chart"></canvas></div>
+          
+          <div class="detail-section-title" style="margin-top:16px">Spread Velocity Breakdown (Model)</div>
+          <div id="prediction-insights" style="background:#ffffff05;border:1px solid var(--border);border-radius:var(--radius-md);padding:10px">
+            <div class="insight-row">
+              <span class="insight-label">Wind Impact Factor</span>
+              <div class="insight-bar-track"><div id="factor-wind" class="insight-bar-fill" style="background:var(--info)"></div></div>
+              <span id="factor-wind-val" class="insight-val">1.0x</span>
+            </div>
+            <div class="insight-row">
+              <span class="insight-label">Terrain Slope Multiplier</span>
+              <div class="insight-bar-track"><div id="factor-slope" class="insight-bar-fill" style="background:var(--purple)"></div></div>
+              <span id="factor-slope-val" class="insight-val">1.0x</span>
+            </div>
+            <div class="insight-row">
+              <span class="insight-label">Fuel Moisture Index</span>
+              <div class="insight-bar-track"><div id="factor-moisture" class="insight-bar-fill" style="background:var(--fire-3)"></div></div>
+              <span id="factor-moisture-val" class="insight-val">1.0x</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="detail-section-title" style="margin-top:8px">Terrain Geometry</div>
+            <div class="detail-grid">
+              <div class="detail-metric">
+                <div class="detail-metric-label">Elevation</div>
+                <div class="detail-metric-val" style="font-size:14px;color:#a0c8ff" id="detail-elevation">—</div>
+              </div>
+              <div class="detail-metric">
+                <div class="detail-metric-label">Slope</div>
+                <div class="detail-metric-val" style="font-size:14px;color:#c0a0ff" id="detail-slope">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Col 4: Spread trajectory summary & Strategy -->
+        <div class="detail-section">
+          <div class="detail-section-title">12h Spread Trajectory</div>
+          <div id="spread-rings-summary" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+          
+          <div class="detail-section-title">Strategic Advisory (AI)</div>
+          <div id="strategic-advisor" style="background:#00d4aa10;border:1px solid #00d4aa30;border-radius:var(--radius-md);padding:12px;display:none">
+            <div id="strat-title" style="font-weight:700;color:var(--safe);margin-bottom:6px;font-size:12px">DEEP-THINKING_ACTIVE...</div>
+            <div id="strat-summary" style="font-size:11px;color:var(--text-secondary);line-height:1.4;margin-bottom:8px"></div>
+            <ul id="strat-points" style="padding-left:14px;font-size:10px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px"></ul>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="detail-section-title">Rothermel Model Details</div>
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.8">
+              <div>Model: <span style="color:var(--text-primary);font-family:'JetBrains Mono',monospace">Rothermel 1972</span></div>
+              <div>Input: Fuel · Wind · Slope · Moisture</div>
+              <div>Output: <span style="color:#ff9900">Spread Rate (km/h)</span></div>
+              <div>Direction: <span style="color:#4fc3f7">Wind-weighted ellipse</span></div>
+              <div>Interval: <span style="color:#00d4aa">2 hour rings</span></div>
+              <div>Spotting: <span style="color:#c084fc">Ember cast model</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Resource Optimizer ──────────────────────────────── -->
+      <div class="tab-panel" id="panel-resources">
+        <div class="resources-layout">
+          <div class="res-inventory-panel">
+            <div class="detail-section-title" style="margin-bottom:12px">Resource Inventory</div>
+            <div id="resource-inventory"></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+            <div class="dispatch-panel" style="flex:1;overflow-y:auto">
+              <div class="detail-section-title" style="margin-bottom:10px">Dispatch Recommendations (Ranked by Threat)</div>
+              <table class="dispatch-table">
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Incident</th>
+                    <th>Resources Assigned</th>
+                    <th>Threat Index</th>
+                    <th>Containment Boost</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dispatch-tbody">
+                  <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:20px">Agent cycle pending...</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="resource-gaps" id="resource-gaps" style="font-size:11px;color:var(--text-muted)">Coverage gap analysis loading...</div>
+            <div class="impact-bar">
+              <div class="impact-item">
+                <div class="impact-val" id="impact-structures">—</div>
+                <div class="impact-label">🏠 Structures Protected</div>
+              </div>
+              <div class="impact-item">
+                <div class="impact-val" id="impact-lives">—</div>
+                <div class="impact-label">👤 Lives Safeguarded</div>
+              </div>
+              <div class="impact-item">
+                <div class="impact-val" id="impact-coverage">—</div>
+                <div class="impact-label">📍 Area Coverage</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Satellite Panel ─────────────────────────────────── -->
+      <div class="tab-panel" id="panel-satellite">
+        <!-- Cards built by JS from SATELLITE_PASSES -->
+      </div>
+
+      <!-- ── Historical Panel ────────────────────────────────── -->
+      <div class="tab-panel" id="panel-historical">
+        <div style="padding:12px 16px;border-right:1px solid var(--border);min-width:200px;max-width:220px">
+          <div class="detail-section-title" style="margin-bottom:10px">Select Fire</div>
+          <div style="display:flex;flex-direction:column;gap:6px" id="hist-fire-selector">
+          </div>
+        </div>
+        <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+          <div style="padding:10px 16px 0;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;font-weight:700">
+            Closest Historical Analogues (by condition similarity)
+          </div>
+          <div id="historical-list" style="flex:1;overflow-y:auto;padding:8px 16px;display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div style="width:340px;padding:12px 16px;border-left:1px solid var(--border);display:flex;flex-direction:column;background:var(--bg-base)">
+           <div class="detail-section-title" style="margin-bottom:10px">Condition Comparison</div>
+           <div class="chart-wrap" style="flex:1;height:100%;min-height:220px"><canvas id="radar-chart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Alert Feed ──────────────────────────────────────── -->
+      <div class="tab-panel" id="panel-alerts">
+        <div style="padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg-base);width:100%">
+          <div style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.8px;font-weight:700">Live Alert Feed — All Incidents</div>
+          <button onclick="clearAlerts()" style="background:#ffffff0a;border:1px solid var(--border);color:var(--text-muted);padding:4px 10px;border-radius:4px;font-size:10px;cursor:pointer">Clear</button>
+        </div>
+        <div id="alert-feed"></div>
+      </div>
+
+    </div><!-- /tab-panels -->
+  </section>
+
+</div><!-- /app -->
+
+<!-- ── Scripts ───────────────────────────────────────────────── -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="optimizer.js"></script>
+<script src="agents.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+
+<script>
+  // ── Tab switching ──────────────────────────────────────────
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    btn.classList.add('active');
+
+    // Build satellite tab on demand
+    if (name === 'satellite') buildSatelliteTab();
+    if (name === 'historical') buildHistoricalFireSelector();
+  }
+
+  // ── Map toggle buttons ─────────────────────────────────────
+  let spreadVisible = true;
+  function toggleSpread(btn) {
+    spreadVisible = !spreadVisible;
+    btn.classList.toggle('active', spreadVisible);
+    if (spreadVisible) {
+      const sel = document.querySelector('.fire-card.active');
+      const fireId = sel?.id.replace('fire-card-', '');
+      if (fireId) MapEngine.drawSpreadTrajectory(fireId);
+    } else {
+      MapEngine.clearAllSpreads();
+    }
+  }
+
+  let terrainLayer = null;
+  function toggleTerrain(btn) {
+    btn.classList.toggle('active');
+    if (btn.classList.contains('active')) {
+      // Simple terrain indicator via heatmap-style circles at fire locations
+      terrainLayer = L.layerGroup();
+      FireData.ACTIVE_FIRES.forEach(f => {
+        const t = FireData.TERRAIN[f.id];
+        L.circle([f.lat, f.lng], {
+          radius: 4000, color: '#8866ff', fillColor: '#8866ff',
+          fillOpacity: 0.08, weight: 1, opacity: 0.4,
+        }).bindTooltip(`${f.name.split('—')[0]}<br>Elev: ${t.elevation}m · Slope: ${t.slope}°`)
+          .addTo(terrainLayer);
+      });
+      terrainLayer.addTo(MapEngine.init._map || window._map);
+    } else {
+      terrainLayer?.remove();
+    }
+  }
+
+  function toggleWind(btn) {
+    btn.classList.toggle('active');
+    MapEngine.toggleWindLayer(btn.classList.contains('active'));
+  }
+
+  function toggleResources(btn) {
+    btn.classList.toggle('active');
+    MapEngine.toggleResourceLayer(btn.classList.contains('active'));
+  }
+
+  // ── Satellite full tab ─────────────────────────────────────
+  function buildSatelliteTab() {
+    const panel = document.getElementById('panel-satellite');
+    const sat = StateBus.data.satellite;
+    const passes = sat?.passes || FireData.SATELLITE_PASSES;
+    panel.innerHTML = '';
+    passes.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'sat-card';
+      card.innerHTML = `
+        <div class="sat-card-name">🛰️ ${p.sat}</div>
+        <div class="sat-card-stat"><span>Last Pass</span><b>${p.time}</b></div>
+        <div class="sat-card-stat"><span>Confidence</span><b>${p.confidence?.toFixed?.(0) || p.confidence}%</b></div>
+        <div class="sat-card-stat"><span>FRP</span><b>${typeof p.frp === 'number' ? p.frp.toFixed(1) : '—'} MW</b></div>
+        <div class="sat-card-stat"><span>Hotspots</span><b>${p.hotspots}</b></div>
+        <div class="sat-card-stat"><span>Band</span><b>MIR / TIR</b></div>
+        <span class="next-pass-badge">Next: ~${sat?.nextPassMin || 24} min</span>`;
+      panel.appendChild(card);
+    });
+  }
+
+  // ── Historical fire selector ───────────────────────────────
+  function buildHistoricalFireSelector() {
+    const sel = document.getElementById('hist-fire-selector');
+    if (!sel) return;
+    sel.innerHTML = '';
+    FireData.ACTIVE_FIRES.forEach(f => {
+      const btn = document.createElement('button');
+      btn.textContent = f.name.split('—')[0].trim();
+      btn.style.cssText = 'background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);padding:7px 10px;border-radius:6px;text-align:left;cursor:pointer;font-size:11px;font-weight:600;width:100%';
+      btn.onclick = () => {
+        document.querySelectorAll('#hist-fire-selector button').forEach(b => b.style.background = 'var(--bg-card)');
+        btn.style.background = 'var(--bg-card-2)';
+        btn.style.borderColor = 'var(--fire-2)';
+        AppDashboard.showFireDetail(f.id);
+      };
+      sel.appendChild(btn);
+    });
+  }
+
+  // ── Alert counter ──────────────────────────────────────────
+  StateBus.on((key, val) => {
+    if (key === 'alerts') {
+      const el = document.getElementById('alert-count');
+      if (el) el.textContent = val.length;
+    }
+  });
+
+  function clearAlerts() {
+    StateBus.data.alerts = [];
+    const feed = document.getElementById('alert-feed');
+    if (feed) feed.innerHTML = '';
+    const el = document.getElementById('alert-count');
+    if (el) el.textContent = '0';
+  }
+
+  // ── Spread rings summary in fire detail ───────────────────
+  StateBus.on((key, data) => {
+    if (key !== 'fire') return;
+    const fireId = document.querySelector('.fire-card.active')?.id?.replace('fire-card-', '');
+    if (!fireId) return;
+    const fa = data.find(f => f.fireId === fireId);
+    if (!fa) return;
+
+    const container = document.getElementById('spread-rings-summary');
+    if (!container) return;
+    container.innerHTML = '';
+    fa.trajectory.forEach(r => {
+      const colors = { extreme: '#ff1a1a', high: '#ff6600', moderate: '#ffaa00' };
+      const div = document.createElement('div');
+      div.style.cssText = `background:var(--bg-card);border:1px solid var(--border);border-left:3px solid ${colors[r.intensity]};border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;`;
+      div.innerHTML = `<span style="font-size:11px;font-weight:700">+${r.hour}h</span>
+        <span style="font-size:10px;color:var(--text-muted)">Radius: <b style="color:${colors[r.intensity]}">${r.radiusKm.toFixed(1)} km</b></span>
+        <span style="font-size:9px;background:${colors[r.intensity]}22;color:${colors[r.intensity]};padding:2px 6px;border-radius:4px;font-weight:700">${r.intensity.toUpperCase()}</span>`;
+      container.appendChild(div);
+    });
+
+    updateEl('detail-ros', fa.spreadRateKmh + ' km/h');
+  });
+
+  // ── Also update kbdi display label ────────────────────────
+  StateBus.on((key, data) => {
+    if (key !== 'weather') return;
+    const fireId = document.querySelector('.fire-card.active')?.id?.replace('fire-card-', '');
+    const el = document.getElementById('detail-kbdi-val');
+    if (el && fireId && data?.conditions?.[fireId]) {
+      el.textContent = data.conditions[fireId].kbdi;
+    }
+  });
+
+  function updateEl(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+</script>
+</body>
+</html>
