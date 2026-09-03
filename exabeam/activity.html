@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Activity | SecureNetra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+<div class="background-grid"></div>
+<aside class="sidebar">
+    <div class="sidebar-brand"><a href="index.html" style="text-decoration:none;color:inherit;"><div class="logo"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <circle cx="12" cy="11" r="3"/>
+</svg><span>SecureNetra</span></div></a></div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+        <a href="threats.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Threat Explorer</a>
+        <a href="alerts.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerts</a>
+        <a href="activity.html" class="nav-item active"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Activity</a>
+        <a href="analytics.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>User Analytics</a>
+        <a href="incidents.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Incident Response</a>
+        <a href="settings.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="index.html" class="nav-item logout-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</a></div>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <div><h2 style="margin:0;font-size:1.25rem;">User Activity</h2><p style="margin:0;font-size:0.8rem;color:var(--color-text-muted);">Track logins, sessions and user behavior patterns</p></div>
+        <div class="topbar-right">
+            <div class="status-pill"><span class="dot green"></span>120 Total Users · 45 Active</div>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="dash-content">
+        <!-- Stat cards -->
+        <div class="stat-row">
+            <div class="dash-card"><p class="card-label">Total Users</p><div class="card-value">120</div><p class="card-sub">Registered accounts</p></div>
+            <div class="dash-card"><p class="card-label">Active Sessions</p><div class="card-value text-success" id="active-sessions">45</div><p class="card-sub">Right now</p></div>
+            <div class="dash-card"><p class="card-label">Flagged Users</p><div class="card-value text-danger">3</div><p class="card-sub">Anomalous behavior</p></div>
+            <div class="dash-card"><p class="card-label">Risk Level</p><div class="card-value text-warning">Medium</div><p class="card-sub">Overall platform risk</p></div>
+        </div>
+
+        <!-- Session Activity Chart -->
+        <div class="dash-card chart-card">
+            <div class="card-header-row"><h3 class="card-title">Login Activity — Last 24 Hours</h3><span class="badge-success-sm">Live</span></div>
+            <div style="height:220px;"><canvas id="activityChart"></canvas></div>
+        </div>
+
+        <!-- User Activity Table -->
+        <div class="dash-card">
+            <div class="card-header-row">
+                <h3 class="card-title">User Login Log</h3>
+                <div style="display:flex;gap:0.75rem;">
+                    <input id="searchInput" class="filter-input" placeholder="Search user or IP..." style="width:200px;">
+                    <select id="statusFilter" class="filter-select" onchange="filterTable()">
+                        <option value="">All Status</option>
+                        <option value="normal">Normal</option>
+                        <option value="flagged">Flagged</option>
+                        <option value="blocked">Blocked</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="dash-table" id="activityTable">
+                    <thead>
+                        <tr><th>User</th><th>Login Time</th><th>Location</th><th>IP Address</th><th>Device</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="activityBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+<script>
+const users = [
+    { user:'admin',      time:'08:30 AM', location:'🇮🇳 India',  ip:'10.0.0.12',    device:'Chrome/Windows', status:'normal'  },
+    { user:'jane.smith', time:'09:10 AM', location:'🇬🇧 UK',     ip:'10.0.0.52',    device:'Safari/Mac',    status:'normal'  },
+    { user:'bob.t',      time:'09:45 AM', location:'🇺🇸 USA',    ip:'10.0.0.77',    device:'Firefox/Linux', status:'normal'  },
+    { user:'carol.w',    time:'11:45 PM', location:'🇨🇳 China',  ip:'192.168.1.200',device:'Chrome/Windows', status:'flagged' },
+    { user:'john.doe',   time:'02:13 AM', location:'🇷🇺 Russia', ip:'192.168.1.104',device:'Unknown/Linux', status:'flagged' },
+    { user:'guest01',    time:'06:30 AM', location:'🇺🇸 USA',    ip:'10.0.1.5',     device:'Chrome/Android',status:'blocked' },
+    { user:'dev.user',   time:'08:00 AM', location:'🇮🇳 India',  ip:'10.0.0.99',    device:'Edge/Windows',  status:'normal'  },
+    { user:'sys.svc',    time:'05:00 AM', location:'🇮🇳 India',  ip:'10.0.0.2',     device:'CLI/Linux',     status:'normal'  },
+];
+
+const statusBadge = { normal:'badge-success', flagged:'badge-warning', blocked:'badge-danger' };
+
+function renderTable(data) {
+    document.getElementById('activityBody').innerHTML = data.map(u => `
+        <tr>
+            <td><strong>${u.user}</strong></td>
+            <td>${u.time}</td>
+            <td>${u.location}</td>
+            <td><code>${u.ip}</code></td>
+            <td style="color:var(--color-text-muted);font-size:0.8rem;">${u.device}</td>
+            <td><span class="badge ${statusBadge[u.status]}" style="text-transform:capitalize;">${u.status}</span></td>
+            <td style="display:flex;gap:0.5rem;">
+                <button class="action-btn" onclick="viewUser('${u.user}','${u.ip}','${u.location}')">View</button>
+                ${u.status !== 'blocked' ? `<button class="action-btn" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--color-danger);" onclick="blockUser('${u.user}')">Block</button>` : ''}
+            </td>
+        </tr>`).join('');
+}
+
+function filterTable() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const filtered = users.filter(u =>
+        (u.user.includes(search) || u.ip.includes(search)) &&
+        (!status || u.status === status)
+    );
+    renderTable(filtered);
+}
+
+function viewUser(user, ip, loc) {
+    alert(`User Profile:\nUsername: ${user}\nIP: ${ip}\nLocation: ${loc}`);
+}
+
+function blockUser(user) {
+    const u = users.find(x => x.user === user);
+    if (u) { u.status = 'blocked'; filterTable(); alert(`${user} has been blocked!`); }
+}
+
+document.getElementById('searchInput').addEventListener('input', filterTable);
+
+renderTable(users);
+
+// Activity chart
+const ctx = document.getElementById('activityChart').getContext('2d');
+const g = ctx.createLinearGradient(0,0,0,200);
+g.addColorStop(0,'rgba(16,185,129,0.4)'); g.addColorStop(1,'rgba(16,185,129,0)');
+new Chart(ctx, {
+    type:'line',
+    data:{
+        labels:['00:00','02:00','04:00','06:00','08:00','10:00','12:00','14:00','16:00','18:00','20:00','22:00'],
+        datasets:[{
+            label:'Active Sessions', data:[5,3,2,8,38,45,42,50,48,35,20,12],
+            borderColor:'#10b981', backgroundColor:g, borderWidth:2, tension:0.4, fill:true,
+            pointBackgroundColor:'#030712', pointBorderColor:'#10b981', pointBorderWidth:2, pointRadius:4
+        }]
+    },
+    options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{display:false} },
+        scales:{
+            x:{ grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#9ca3af'} },
+            y:{ grid:{color:'rgba(255,255,255,0.05)'}, ticks:{color:'#9ca3af'}, beginAtZero:true }
+        }
+    }
+});
+
+// Flicker active sessions
+setInterval(() => {
+    const el = document.getElementById('active-sessions');
+    let v = parseInt(el.innerText);
+    if (Math.random() > 0.6) el.innerText = Math.max(30, v + (Math.random() > 0.5 ? 1 : -1));
+}, 3000);
+</script>
+</body>
+</html>

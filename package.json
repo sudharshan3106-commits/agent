@@ -1,19 +1,27 @@
 {
-  "name": "new-folder",
+  "name": "ai-skill-twin",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "description": "AI Skill Twin — Intelligent Career Platform for Students and Job Seekers",
+  "main": "server/server.js",
   "scripts": {
-    "start": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "build": "cd client && npm run build"
   },
-  "keywords": [],
+  "keywords": [
+    "ai-skill-twin",
+    "career-platform",
+    "student-portfolio",
+    "job-readiness",
+    "resume-analysis",
+    "skill-gap-analysis"
+  ],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "socket.io": "^4.8.3"
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }

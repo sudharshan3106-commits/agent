@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | SecureNetra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+<div class="background-grid"></div>
+<aside class="sidebar">
+    <div class="sidebar-brand"><a href="index.html" style="text-decoration:none;color:inherit;"><div class="logo"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <circle cx="12" cy="11" r="3"/>
+</svg><span>SecureNetra</span></div></a></div>
+    <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+        <a href="threats.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Threat Explorer</a>
+        <a href="alerts.html" class="nav-item active"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Alerts</a>
+        <a href="activity.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>User Activity</a>
+        <a href="analytics.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>User Analytics</a>
+        <a href="incidents.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Incident Response</a>
+        <a href="settings.html" class="nav-item"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="index.html" class="nav-item logout-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Log Out</a></div>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <div><h2 style="margin:0;font-size:1.25rem;">Real-Time Alerts</h2><p style="margin:0;font-size:0.8rem;color:var(--color-text-muted);">Live threat notifications from the detection engine</p></div>
+        <div class="topbar-right">
+            <div class="status-pill"><span class="dot red"></span><span id="alert-count">8</span> Active Alerts</div>
+            <button class="action-btn" onclick="clearAllAlerts()">Clear All</button>
+            <div class="avatar">A</div>
+        </div>
+    </header>
+    <div class="dash-content">
+        <!-- Summary Cards -->
+        <div class="stat-row">
+            <div class="dash-card"><p class="card-label">Critical</p><div class="card-value text-danger" id="cnt-critical">3</div><p class="card-sub">Immediate action needed</p></div>
+            <div class="dash-card"><p class="card-label">High</p><div class="card-value text-warning" id="cnt-high">2</div><p class="card-sub">Requires investigation</p></div>
+            <div class="dash-card"><p class="card-label">Medium</p><div class="card-value" style="color:#a78bfa;" id="cnt-medium">2</div><p class="card-sub">Monitor closely</p></div>
+            <div class="dash-card"><p class="card-label">Low</p><div class="card-value text-success" id="cnt-low">1</div><p class="card-sub">Informational</p></div>
+        </div>
+
+        <!-- Live Alert Feed -->
+        <div class="dash-card">
+            <div class="card-header-row">
+                <h3 class="card-title">Live Alert Feed</h3>
+                <div style="display:flex;gap:0.75rem;align-items:center;">
+                    <span class="badge-success-sm">● Live</span>
+                    <select id="alertFilter" class="filter-select" onchange="filterAlerts()">
+                        <option value="">All Severity</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+            <div id="alert-feed" style="display:flex;flex-direction:column;gap:0.75rem;max-height:480px;overflow-y:auto;"></div>
+        </div>
+    </div>
+</main>
+<script src="dashboard.js"></script>
+<script>
+const alertsData = [
+    { id:1, severity:'critical', user:'john.doe',  issue:'Brute force attack — 47 failed logins in 2 min', ip:'192.168.1.104', time:'10:42 AM', status:'open' },
+    { id:2, severity:'critical', user:'system',    issue:'Malware signature detected: Trojan.GenericKD', ip:'172.16.0.8',   time:'09:05 AM', status:'open' },
+    { id:3, severity:'critical', user:'carol.w',   issue:'Data exfiltration attempt — 2.3GB transferred', ip:'192.168.1.200',time:'07:20 AM', status:'open' },
+    { id:4, severity:'high',     user:'bob.t',     issue:'Privilege escalation detected on root path',   ip:'10.0.0.77',    time:'08:30 AM', status:'open' },
+    { id:5, severity:'high',     user:'unknown',   issue:'Port scan from external IP',                   ip:'203.0.113.99', time:'07:55 AM', status:'open' },
+    { id:6, severity:'medium',   user:'jane.smith',issue:'Login from unusual location: Russia',          ip:'10.0.0.52',    time:'06:10 AM', status:'open' },
+    { id:7, severity:'medium',   user:'guest',     issue:'Multiple failed 2FA attempts',                 ip:'10.0.1.5',     time:'05:45 AM', status:'open' },
+    { id:8, severity:'low',      user:'admin',     issue:'New admin account created outside business hrs',ip:'10.0.0.12',   time:'02:30 AM', status:'open' },
+];
+
+const severityColors = { critical:'var(--color-danger)', high:'var(--color-warning)', medium:'#a78bfa', low:'var(--color-success)' };
+const severityBadge  = { critical:'badge-danger', high:'badge-warning', medium:'badge-info', low:'badge-success' };
+
+function renderAlerts(data) {
+    const feed = document.getElementById('alert-feed');
+    feed.innerHTML = data.length === 0
+        ? '<p style="color:var(--color-text-muted);text-align:center;padding:2rem;">No alerts match the filter.</p>'
+        : data.map(a => `
+        <div class="alert-item" data-id="${a.id}" data-severity="${a.severity}" style="display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-left:3px solid ${severityColors[a.severity]};border-radius:0.5rem;transition:all 0.3s;">
+            <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.35rem;">
+                    <span class="badge ${severityBadge[a.severity]}" style="text-transform:capitalize;">${a.severity}</span>
+                    <span style="font-weight:600;font-size:0.9rem;">${a.issue}</span>
+                </div>
+                <div style="font-size:0.8rem;color:var(--color-text-muted);">
+                    👤 ${a.user} &nbsp;|&nbsp; 🌐 ${a.ip} &nbsp;|&nbsp; 🕐 ${a.time}
+                </div>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-shrink:0;">
+                <button class="action-btn" onclick="dismissAlert(${a.id})">Dismiss</button>
+                <button class="action-btn" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--color-danger);" onclick="escalateAlert(${a.id})">Escalate</button>
+            </div>
+        </div>`).join('');
+}
+
+function filterAlerts() {
+    const val = document.getElementById('alertFilter').value;
+    const filtered = val ? alertsData.filter(a => a.severity === val && a.status === 'open') : alertsData.filter(a => a.status === 'open');
+    renderAlerts(filtered);
+}
+
+function dismissAlert(id) {
+    const idx = alertsData.findIndex(a => a.id === id);
+    if (idx > -1) { alertsData[idx].status = 'dismissed'; }
+    filterAlerts(); updateCounts();
+}
+
+function escalateAlert(id) {
+    const a = alertsData.find(x => x.id === id);
+    if (a) { alert(`Alert escalated to incident team!\nUser: ${a.user}\nIssue: ${a.issue}`); }
+}
+
+function clearAllAlerts() {
+    alertsData.forEach(a => a.status = 'dismissed');
+    filterAlerts(); updateCounts();
+}
+
+function updateCounts() {
+    const open = alertsData.filter(a => a.status === 'open');
+    document.getElementById('alert-count').innerText = open.length;
+    document.getElementById('cnt-critical').innerText = open.filter(a => a.severity === 'critical').length;
+    document.getElementById('cnt-high').innerText     = open.filter(a => a.severity === 'high').length;
+    document.getElementById('cnt-medium').innerText   = open.filter(a => a.severity === 'medium').length;
+    document.getElementById('cnt-low').innerText      = open.filter(a => a.severity === 'low').length;
+}
+
+// Simulate new alert every 12s
+setInterval(() => {
+    const newAlert = { id: Date.now(), severity:'high', user:'system', issue:'Anomalous outbound traffic detected', ip:`10.0.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`, time: new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}), status:'open' };
+    alertsData.unshift(newAlert);
+    filterAlerts(); updateCounts();
+}, 12000);
+
+renderAlerts(alertsData);
+</script>
+</body>
+</html>

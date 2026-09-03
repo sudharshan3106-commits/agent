@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureNetra | Advanced Threat Detection & Response</title>
+    <meta name="description" content="SecureNetra provides a security information and event management (SIEM) platform that uses machine learning and behavioral analytics to detect and respond to cybersecurity threats.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="ambient-light"></div>
+    <div class="ambient-light light-2"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <circle cx="12" cy="11" r="3"/>
+</svg>
+                <span>SecureNetra</span>
+            </div>
+            <div class="nav-links">
+                <a href="#platform">Platform</a>
+                <a href="#solutions">Solutions</a>
+                <a href="#features">Features</a>
+                <a href="#resources">Resources</a>
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-secondary" style="text-decoration: none;">Login</a>
+                <a href="#demo" class="btn btn-primary" style="text-decoration: none;">Get a Demo</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="platform" class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">Intelligent Cybersecurity Threat Detection</div>
+                <h1><span class="text-gradient">Detect. Defend. Secure.</span></h1>
+                <p>SecureNetra is a smart cybersecurity system that monitors user activity, detects unusual behavior using machine learning, and provides real-time alerts to prevent cyber threats.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn btn-primary btn-large" style="text-decoration: none;">Start Free Trial</a>
+                    <a href="#features" class="btn btn-secondary btn-large" style="text-decoration: none;">View Capabilities</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="radar"></div>
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="dots"><span></span><span></span><span></span></div>
+                        <div class="mockup-title">SecureNetra Threat Center</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Active Threats</h3>
+                                <div class="stat-value text-danger" id="threat-counter">12</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Anomalies Detected</h3>
+                                <div class="stat-value text-warning">84</div>
+                            </div>
+                            <div class="stat-card">
+                                <h3>System Status</h3>
+                                <div class="stat-value text-success">Secure</div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="threatChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-element el-1">
+                    <div class="icon">!</div>
+                    <div class="details">
+                        <span>New Anomaly</span>
+                        <small>IP: 192.168.1.104</small>
+                    </div>
+                </div>
+                <div class="floating-element el-2">
+                    <div class="icon shield"></div>
+                    <div class="details">
+                        <span>Threat Neutralized</span>
+                        <small>Automated Response</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="trusted-by reveal">
+        <div class="marquee">
+            <span>Microsoft</span>
+            <span>Amazon</span>
+            <span>Google</span>
+            <span>Cisco</span>
+            <span>IBM</span>
+            <span>Oracle</span>
+            <span>Salesforce</span>
+            <span>Intel</span>
+            <!-- Duplicate for infinite scroll loop -->
+            <span>Microsoft</span>
+            <span>Amazon</span>
+            <span>Google</span>
+            <span>Cisco</span>
+            <span>IBM</span>
+            <span>Oracle</span>
+            <span>Salesforce</span>
+            <span>Intel</span>
+        </div>
+    </section>
+
+    <section id="features" class="features reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>Defend Your Enterprise with <span class="text-gradient">AI & Machine Learning</span></h2>
+                <p>Our solutions integrate seamlessly into your infrastructure, providing unparalleled visibility and automated threat mitigation.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-brain"></div>
+                    <h3>Behavioral Analytics</h3>
+                    <p>Establish baseline behaviors for users and entities to instantly identify anomalous activities that bypass traditional security.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-radar"></div>
+                    <h3>Advanced Threat Detection</h3>
+                    <p>Detect sophisticated attacks, including insider threats and lateral movement, using advanced machine learning models.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-zap"></div>
+                    <h3>Automated Response</h3>
+                    <p>Reduce response times from hours to seconds with automated playbooks that contain threats before they escalate.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-shield"></div>
+                    <h3>Improved Security Posture</h3>
+                    <p>Gain comprehensive visibility across your entire IT environment, ensuring continuous compliance and risk reduction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solutions" class="workflow reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2>How <span class="text-gradient">SecureNetra</span> Works</h2>
+                <p>Collect data → Analyze behavior → Detect abnormal activity → Alert & respond</p>
+            </div>
+            
+            <div class="process-grid">
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">01</div>
+                    <h3>Collect Data</h3>
+                    <p>Gather system logs, user activity logs, and login records from servers, applications, and network devices.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">02</div>
+                    <h3>Store the Data</h3>
+                    <p>Organize logs in a structured format within a secure database for rapid search and analysis.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">03</div>
+                    <h3>Analyze User Behavior</h3>
+                    <p>Track normal activities (time, location, usage) to create a baseline of normal behavior.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">04</div>
+                    <h3>Apply Machine Learning</h3>
+                    <p>Use anomaly detection and clustering algorithms to spot unusual patterns like midnight logins.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">05</div>
+                    <h3>Detect Threats</h3>
+                    <p>Compare real-time data against baselines to instantly flag abnormal events as potential threats.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">06</div>
+                    <h3>Alert & Respond</h3>
+                    <p>Automatically send alerts and take action to block users, log out sessions, and notify admins.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">07</div>
+                    <h3>Visualization Dashboard</h3>
+                    <p>Monitor threats, user activities, and system status through an intuitive security interface.</p>
+                </div>
+                <div class="process-card" onclick="window.location.href='#demo'" style="cursor: pointer;">
+                    <div class="step-number">08</div>
+                    <h3>Improve System</h3>
+                    <p>Continuously update ML models to learn from new threats, making the system smarter over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="cta-section reveal">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to transform your security operations?</h2>
+                <p>Join thousands of organizations that trust SecureNetra to protect their most critical assets.</p>
+                <a href="login.html" class="btn btn-primary btn-large" style="text-decoration: none;">Request a Personalized Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="resources">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  <circle cx="12" cy="11" r="3"/>
+</svg>
+                    <span>SecureNetra</span>
+                </div>
+                <p>The Smarter SIEM™</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Platform</h4>
+                    <a href="#">SIEM</a>
+                    <a href="#">Security Analytics</a>
+                    <a href="#">Incident Response</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 SecureNetra. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
